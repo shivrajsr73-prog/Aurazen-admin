@@ -11,6 +11,7 @@ import Reviews from './pages/Reviews';
 import Customers from './pages/Customers';
 import Employees from './pages/Employees';
 import AccessDenied from './pages/AccessDenied';
+import NotFound from './pages/NotFound';
 import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/setup" element={<Setup />} />
           <Route path="/access-denied" element={<AccessDenied />} />
+          <Route path="*" element={<NotFound />} />
           <Route path="/" element={<Layout />}>
             <Route index element={
               <ProtectedRoute allowedDepartments={['Sales']}>

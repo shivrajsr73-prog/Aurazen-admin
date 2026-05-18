@@ -53,3 +53,224 @@
   transition: all 0.3s ease;
 }
 
+.cyber-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 243, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 50% 42%, rgba(0, 243, 255, 0.16), transparent 34%),
+    radial-gradient(circle at 80% 18%, rgba(176, 38, 255, 0.16), transparent 26%);
+  background-size: 72px 72px, 72px 72px, 100% 100%, 100% 100%;
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 84%, transparent);
+}
+
+.cyber-grid::before,
+.cyber-grid::after {
+  content: '';
+  position: absolute;
+  border-color: rgba(0, 243, 255, 0.22);
+}
+
+.cyber-grid::before {
+  left: 5%;
+  top: 16%;
+  width: 32%;
+  height: 1px;
+  border-top: 1px dashed rgba(0, 243, 255, 0.35);
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.25);
+}
+
+.cyber-grid::after {
+  right: 7%;
+  bottom: 18%;
+  width: 26%;
+  height: 1px;
+  border-top: 1px dashed rgba(176, 38, 255, 0.45);
+  box-shadow: 0 0 20px rgba(176, 38, 255, 0.22);
+}
+
+.cyber-scan {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 243, 255, 0.04),
+    transparent
+  );
+  animation: cyberScan 5.5s linear infinite;
+  pointer-events: none;
+}
+
+.cyber-orbit {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgba(0, 243, 255, 0.12);
+  border-radius: 50%;
+  box-shadow: inset 0 0 32px rgba(0, 243, 255, 0.08), 0 0 44px rgba(0, 243, 255, 0.08);
+  opacity: 0.65;
+}
+
+.cyber-orbit-left {
+  left: -120px;
+  top: 12%;
+}
+
+.cyber-orbit-right {
+  right: -140px;
+  bottom: 7%;
+  border-color: rgba(176, 38, 255, 0.15);
+}
+
+.cyber-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: #00f3ff;
+  box-shadow: 0 0 14px #00f3ff, 0 0 28px rgba(0, 243, 255, 0.45);
+  animation: cyberParticle 6s ease-in-out infinite;
+}
+
+.glitch-title {
+  position: relative;
+  text-shadow:
+    0 0 10px rgba(0, 243, 255, 0.95),
+    0 0 34px rgba(0, 148, 255, 0.65),
+    0 0 70px rgba(176, 38, 255, 0.35);
+}
+
+.glitch-title::before,
+.glitch-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0.74;
+  pointer-events: none;
+}
+
+.glitch-title::before {
+  color: #58f6ff;
+  transform: translate(3px, -2px);
+  clip-path: inset(0 0 54% 0);
+  animation: glitchShift 2.8s infinite linear alternate-reverse;
+}
+
+.glitch-title::after {
+  color: #b026ff;
+  transform: translate(-3px, 2px);
+  clip-path: inset(46% 0 0 0);
+  animation: glitchShift 2.1s infinite linear alternate;
+}
+
+.hud-panel {
+  min-height: 210px;
+  border: 1px solid rgba(0, 243, 255, 0.18);
+  background:
+    linear-gradient(135deg, rgba(0, 243, 255, 0.12), transparent 48%),
+    rgba(2, 8, 14, 0.62);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: inset 0 0 28px rgba(0, 243, 255, 0.06), 0 0 26px rgba(0, 243, 255, 0.08);
+}
+
+.hud-label {
+  color: rgba(226, 252, 255, 0.75);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.hud-line {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(0, 243, 255, 0.75), rgba(0, 111, 255, 0.18));
+  box-shadow: 0 0 16px rgba(0, 243, 255, 0.22);
+}
+
+.cyber-button {
+  display: inline-flex;
+  min-height: 52px;
+  min-width: 180px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 14px;
+  padding: 0 22px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.cyber-button:hover {
+  transform: translateY(-2px);
+}
+
+.cyber-button:focus-visible {
+  outline: 2px solid #00f3ff;
+  outline-offset: 3px;
+}
+
+.cyber-button-primary {
+  color: #020407;
+  background: linear-gradient(135deg, #00f3ff, #49a8ff);
+  box-shadow: 0 0 28px rgba(0, 243, 255, 0.32), inset 0 0 20px rgba(255, 255, 255, 0.22);
+}
+
+.cyber-button-ghost {
+  color: #dffcff;
+  border: 1px solid rgba(0, 243, 255, 0.32);
+  background: rgba(0, 243, 255, 0.08);
+  box-shadow: inset 0 0 18px rgba(0, 243, 255, 0.06);
+}
+
+@keyframes cyberScan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes cyberParticle {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-18px) scale(1.65);
+  }
+}
+
+@keyframes glitchShift {
+  0% {
+    clip-path: inset(12% 0 70% 0);
+  }
+  25% {
+    clip-path: inset(68% 0 14% 0);
+  }
+  50% {
+    clip-path: inset(34% 0 42% 0);
+  }
+  75% {
+    clip-path: inset(5% 0 78% 0);
+  }
+  100% {
+    clip-path: inset(56% 0 21% 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .cyber-button {
+    width: 100%;
+  }
+}
