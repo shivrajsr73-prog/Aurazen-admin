@@ -10,6 +10,21 @@ import {
 } from 'recharts';
 import { supabase } from '../supabase';
 
+const CustomTooltip = ({ active, payload, label }) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-[#0a0a0a]/90 backdrop-blur-md border border-brand-cyan/30 p-4 rounded-2xl shadow-[0_0_25px_rgba(0,243,255,0.2)] transition-all duration-300 transform scale-100 flex flex-col min-w-[140px] animate-in fade-in zoom-in-95 duration-200">
+        <p className="text-[9px] text-gray-500 font-mono font-black uppercase tracking-widest mb-1.5">Ledger Scanner</p>
+        <p className="text-sm font-black text-white uppercase tracking-wider">{label}</p>
+        <p className="text-xs font-black text-brand-cyan mt-1.5 font-mono">
+          REVENUE: <span className="text-white font-sans font-bold">₹{payload[0].value.toLocaleString()}</span>
+        </p>
+      </div>
+    );
+  }
+  return null;
+};
+
 const Dashboard = () => {
   const [stats, setStats] = useState({
     totalRevenue: 0,
@@ -19,6 +34,13 @@ const Dashboard = () => {
   });
   const [recentOrders, setRecentOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [hoveredData, setHoveredData] = useState({ name: 'Sun', revenue: 8200 }); // Default to last data point
+
+  const handleChartInteraction = (e) => {
+    if (e && e.activePayload && e.activePayload.length > 0) {
+      setHoveredData(e.activePayload[0].payload);
+    }
+  };
 
   const fetchDashboardData = async () => {
     setLoading(true);
@@ -132,7 +154,21 @@ const Dashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 bg-dark-800 border border-white/5 p-8 rounded-[2rem] shadow-2xl">
           <div className="flex justify-between items-center mb-8">
-            <h2 className="text-xl font-black text-white uppercase tracking-widest">Revenue Analytics</h2>
+            <div>
+              <h2 className="text-xl font-black text-white uppercase tracking-widest">Revenue Analytics</h2>
+              {hoveredData ? (
+                <div className="flex items-center gap-2 mt-1.5">
+                  <span className="w-1.5 h-1.5 bg-brand-cyan rounded-full animate-ping"></span>
+                  <p className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
+                    Ledger Scanner: <span className="text-brand-cyan font-black">{hoveredData.name}</span> — <span className="text-white font-black">₹{hoveredData.revenue.toLocaleString()}</span>
+                  </p>
+                </div>
+              ) : (
+                <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1.5">
+                  Hover points to scanner ledger data
+                </p>
+              )}
+            </div>
             <select className="bg-dark-900 border border-white/10 rounded-xl px-4 py-2 text-xs font-bold text-gray-400 outline-none focus:border-brand-cyan">
               <option>Last 7 Days</option>
               <option>Last 30 Days</option>
@@ -140,7 +176,11 @@ const Dashboard = () => {
           </div>
           <div className="h-[350px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={chartData}>
+              <AreaChart 
+                data={chartData}
+                onMouseMove={handleChartInteraction}
+                onClick={handleChartInteraction}
+              >
                 <defs>
                   <linearGradient id="colorRev" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#00f3ff" stopOpacity={0.3}/>
@@ -151,10 +191,25 @@ const Dashboard = () => {
                 <XAxis dataKey="name" stroke="#666" fontSize={10} axisLine={false} tickLine={false} />
                 <YAxis stroke="#666" fontSize={10} axisLine={false} tickLine={false} />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#0a0a0a', border: '1px solid #ffffff10', borderRadius: '12px' }}
-                  itemStyle={{ color: '#00f3ff' }}
+                  content={<CustomTooltip />}
+                  shared={false}
+                  cursor={false}
                 />
-                <Area type="monotone" dataKey="revenue" stroke="#00f3ff" strokeWidth={4} fillOpacity={1} fill="url(#colorRev)" />
+                <Area 
+                  type="monotone" 
+                  dataKey="revenue" 
+                  stroke="#00f3ff" 
+                  strokeWidth={4} 
+                  fillOpacity={1} 
+                  fill="url(#colorRev)" 
+                  activeDot={{ 
+                    r: 6, 
+                    stroke: '#00f3ff', 
+                    strokeWidth: 3, 
+                    fill: '#0a0a0a', 
+                    className: 'chart-active-dot' 
+                  }}
+                />
               </AreaChart>
             </ResponsiveContainer>
           </div>

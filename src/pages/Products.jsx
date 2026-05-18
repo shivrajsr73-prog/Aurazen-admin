@@ -113,6 +113,178 @@ const ProductActionMenu = ({ product, onEdit, onDelete, onDuplicate, onStatusCha
   );
 };
 
+// Cyberpunk-styled ultra-premium Stock Inventory Modal
+const StockDetailsModal = ({ isOpen, onClose, product, onEdit }) => {
+  if (!isOpen || !product) return null;
+  
+  const sizes = product.sizes || { S: 0, M: 0, L: 0, XL: 0, XXL: 0 };
+  const totalStock = product.stock || 0;
+  
+  // Custom helper to get stock status and styling with high-end cyberpunk details
+  const getStockStatus = (count) => {
+    if (count > 10) {
+      return { 
+        label: 'CRITICAL SECURE', 
+        color: 'text-emerald-400 border-emerald-500/20 bg-emerald-500/10 shadow-[0_0_10px_rgba(52,211,153,0.15)]', 
+        bg: 'bg-gradient-to-r from-emerald-500 to-teal-400' 
+      };
+    }
+    if (count > 0) {
+      return { 
+        label: 'LOW RESERVE', 
+        color: 'text-amber-400 border-amber-500/20 bg-amber-500/10 shadow-[0_0_10px_rgba(251,191,36,0.15)]', 
+        bg: 'bg-gradient-to-r from-amber-500 to-yellow-400' 
+      };
+    }
+    return { 
+      label: 'DEPLETED OUT', 
+      color: 'text-rose-500 border-rose-500/20 bg-rose-500/10 shadow-[0_0_10px_rgba(244,63,94,0.2)] animate-pulse', 
+      bg: 'bg-gradient-to-r from-rose-600 to-red-500' 
+    };
+  };
+
+  return (
+    <AnimatePresence>
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95, y: 30 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.95, y: 30 }}
+          transition={{ type: "spring", duration: 0.4 }}
+          className="w-full max-w-2xl bg-dark-800 border-2 border-brand-cyan/30 rounded-[2rem] shadow-[0_0_60px_rgba(0,243,255,0.2)] overflow-hidden flex flex-col relative"
+        >
+          {/* Cyberpunk tech line decorations */}
+          <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-brand-cyan to-transparent"></div>
+          <div className="absolute -top-12 -left-12 w-24 h-24 bg-brand-cyan/10 rounded-full blur-2xl"></div>
+          <div className="absolute -bottom-12 -right-12 w-24 h-24 bg-brand-purple/10 rounded-full blur-2xl"></div>
+
+          {/* Header */}
+          <div className="p-6 border-b border-white/5 flex justify-between items-center bg-dark-900/40 relative">
+            <div className="flex items-center gap-3">
+              <span className="w-1.5 h-6 bg-brand-cyan rounded-full shadow-[0_0_10px_#00F3FF]"></span>
+              <div>
+                <h2 className="text-lg font-black text-white uppercase tracking-widest">Stock Inventory Matrix</h2>
+                <p className="text-[9px] text-gray-500 uppercase tracking-widest font-mono">SECTOR // INVENTORY_LEVELS</p>
+              </div>
+            </div>
+            <button 
+              onClick={onClose} 
+              className="p-2 hover:bg-white/5 rounded-lg text-gray-400 hover:text-brand-cyan transition-all border border-transparent hover:border-brand-cyan/20"
+            >
+              <XCircle size={20} />
+            </button>
+          </div>
+
+          {/* Content */}
+          <div className="p-6 space-y-6">
+            {/* Product Card Info */}
+            <div className="flex flex-col sm:flex-row gap-5 p-5 bg-dark-900/55 border border-white/5 rounded-2xl relative overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-r from-brand-cyan/0 to-brand-cyan/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              <div className="w-20 h-20 bg-dark-900 rounded-xl border border-brand-cyan/20 flex items-center justify-center overflow-hidden flex-shrink-0 shadow-[0_0_15px_rgba(0,243,255,0.1)]">
+                {(Array.isArray(product.images) && product.images.length > 0) ? (
+                  <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover" />
+                ) : product.image_url ? (
+                  <img src={product.image_url} alt={product.name} className="w-full h-full object-cover" />
+                ) : (
+                  <PackageX size={28} className="text-gray-700" />
+                )}
+              </div>
+              <div className="flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[8px] px-2 py-0.5 bg-brand-cyan/10 text-brand-cyan border border-brand-cyan/20 rounded font-black uppercase tracking-widest">{product.category || 'General'}</span>
+                    <span className="text-[8px] text-gray-500 font-mono">UUID: {product.id}</span>
+                  </div>
+                  <h3 className="text-xl font-black text-white uppercase tracking-tight mt-1">{product.name}</h3>
+                </div>
+                <div className="flex items-center gap-4 mt-2">
+                  <div className="flex flex-col">
+                    <span className="text-[9px] text-gray-500 uppercase tracking-widest font-mono">Total Reserves</span>
+                    <span className="text-2xl font-black text-brand-cyan font-mono drop-shadow-[0_0_10px_rgba(0,243,255,0.3)]">
+                      {totalStock.toString().padStart(3, '0')} <span className="text-xs text-gray-400 font-medium">UNITS</span>
+                    </span>
+                  </div>
+                  <div className="w-[1px] h-8 bg-white/10"></div>
+                  <div className="flex flex-col">
+                    <span className="text-[9px] text-gray-500 uppercase tracking-widest font-mono">Retail Value</span>
+                    <span className="text-xl font-black text-white font-mono">₹{parseFloat(product.price || 0).toFixed(0)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Sizes Breakdown Grid */}
+            <div className="space-y-3">
+              <h4 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] font-mono">SYSTEM SIZE MATRIX</h4>
+              
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                {Object.keys(sizes).map((size) => {
+                  const count = sizes[size] || 0;
+                  const status = getStockStatus(count);
+                  // Calculate progress (cap at 30 units for full width visual meter)
+                  const percentage = Math.min((count / 30) * 100, 100);
+
+                  return (
+                    <div 
+                      key={size}
+                      className="bg-dark-900/40 border border-white/5 hover:border-brand-cyan/20 p-4 rounded-xl flex flex-col justify-between gap-3 relative transition-all group overflow-hidden"
+                    >
+                      {/* Interactive cyberpunk corner ticks */}
+                      <div className="absolute top-0 right-0 w-1.5 h-1.5 border-t border-r border-brand-cyan/30 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                      <div className="absolute bottom-0 left-0 w-1.5 h-1.5 border-b border-l border-brand-cyan/30 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+
+                      <div className="flex justify-between items-start">
+                        <span className="text-3xl font-black text-white font-mono tracking-tighter drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">{size}</span>
+                        <span className={`text-[7px] px-1.5 py-0.5 rounded font-black tracking-widest border uppercase ${status.color}`}>
+                          {count === 0 ? 'EMPTY' : `${count} pcs`}
+                        </span>
+                      </div>
+
+                      {/* Visual Meter */}
+                      <div className="space-y-1.5">
+                        <div className="w-full h-1.5 bg-dark-900 rounded-full overflow-hidden border border-white/5 relative">
+                          <motion.div 
+                            initial={{ width: 0 }}
+                            animate={{ width: `${percentage}%` }}
+                            transition={{ duration: 0.8, ease: "easeOut" }}
+                            className={`h-full rounded-full ${status.bg} shadow-[0_0_10px_rgba(0,243,255,0.4)]`}
+                          />
+                        </div>
+                        <div className="flex justify-between text-[7px] text-gray-500 font-mono tracking-wider">
+                          <span>00</span>
+                          <span>{count.toString().padStart(2, '0')}</span>
+                          <span>30+</span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Footer Actions */}
+          <div className="p-6 border-t border-white/5 flex gap-3 bg-dark-900/40 relative z-10">
+            <button
+              onClick={onClose}
+              className="flex-1 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest text-gray-400 bg-dark-900 border border-white/10 hover:bg-white/5 hover:text-white transition-all active:scale-95"
+            >
+              Close Console
+            </button>
+            <button
+              onClick={() => onEdit(product)}
+              className="flex-1 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-brand-cyan text-black hover:bg-[#00d0ff] hover:shadow-[0_0_20px_rgba(0,243,255,0.3)] transition-all active:scale-95 flex items-center justify-center gap-2"
+            >
+              <Edit2 size={12} />
+              <span>Modify Inventory</span>
+            </button>
+          </div>
+        </motion.div>
+      </div>
+    </AnimatePresence>
+  );
+};
+
 const Products = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -124,6 +296,7 @@ const Products = () => {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [selectedStockProduct, setSelectedStockProduct] = useState(null);
   const [deletingId, setDeletingId] = useState(null);
   const [error, setError] = useState(null);
 
@@ -163,6 +336,18 @@ const Products = () => {
       .subscribe();
     return () => { supabase.removeChannel(channel); };
   }, [fetchProducts]);
+
+  // Real-time synchronization for the active stock details view
+  useEffect(() => {
+    if (selectedStockProduct) {
+      const updated = products.find(p => p.id === selectedStockProduct.id);
+      if (updated) {
+        if (JSON.stringify(updated.sizes) !== JSON.stringify(selectedStockProduct.sizes) || updated.stock !== selectedStockProduct.stock) {
+          setSelectedStockProduct(updated);
+        }
+      }
+    }
+  }, [products, selectedStockProduct]);
 
   const handleDelete = async (product) => {
     if (!product || !window.confirm(`Permanently delete "${product.name}"? This will also remove its image.`)) return;
@@ -314,7 +499,8 @@ const Products = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.05 }}
-                  className={`hover:bg-white/5 transition-all group ${deletingId === product?.id ? 'opacity-30' : ''}`}
+                  className={`hover:bg-white/5 transition-all group cursor-pointer ${deletingId === product?.id ? 'opacity-30' : ''}`}
+                  onClick={() => setSelectedStockProduct(product)}
                 >
                   <td className="p-6">
                     <div className="flex items-center gap-4">
@@ -343,7 +529,17 @@ const Products = () => {
                       <div className="flex flex-col">
                         <span className="text-gray-300 font-bold font-mono">{(product?.stock || 0).toString().padStart(2, '0')}</span>
                         {product?.sizes && (
-                          <span className="text-[8px] text-gray-500 uppercase tracking-widest mt-1">S:{product.sizes.S || 0} M:{product.sizes.M || 0} L:{product.sizes.L || 0}</span>
+                          <span className="text-[8px] text-gray-500 uppercase tracking-widest mt-1 flex flex-wrap gap-x-1.5 gap-y-0.5 max-w-[200px]">
+                            <span className={product.sizes.S > 0 ? 'text-brand-cyan/80 font-bold' : 'text-gray-600'}>S:{product.sizes.S || 0}</span>
+                            <span className="text-gray-700">•</span>
+                            <span className={product.sizes.M > 0 ? 'text-brand-cyan/80 font-bold' : 'text-gray-600'}>M:{product.sizes.M || 0}</span>
+                            <span className="text-gray-700">•</span>
+                            <span className={product.sizes.L > 0 ? 'text-brand-cyan/80 font-bold' : 'text-gray-600'}>L:{product.sizes.L || 0}</span>
+                            <span className="text-gray-700">•</span>
+                            <span className={product.sizes.XL > 0 ? 'text-brand-cyan/80 font-bold' : 'text-gray-600'}>XL:{product.sizes.XL || 0}</span>
+                            <span className="text-gray-700">•</span>
+                            <span className={product.sizes.XXL > 0 ? 'text-brand-cyan/80 font-bold' : 'text-gray-600'}>XXL:{product.sizes.XXL || 0}</span>
+                          </span>
                         )}
                       </div>
                     </div>
@@ -357,10 +553,14 @@ const Products = () => {
                       {product?.status || 'Unknown'}
                     </span>
                   </td>
-                  <td className="p-6">
+                  <td className="p-6" onClick={(e) => e.stopPropagation()}>
                     <div className="flex items-center justify-end gap-2">
                       <button 
-                        onClick={() => { setSelectedProduct(product); setIsModalOpen(true); }}
+                        onClick={(e) => { 
+                          e.stopPropagation(); 
+                          setSelectedProduct(product); 
+                          setIsModalOpen(true); 
+                        }}
                         className="p-2.5 text-gray-500 hover:text-white hover:bg-dark-900 rounded-xl transition-all border border-transparent hover:border-white/10"
                       >
                         <Edit2 size={18} />
@@ -419,10 +619,26 @@ const Products = () => {
         </div>
       </div>
 
+      <StockDetailsModal 
+        isOpen={selectedStockProduct !== null}
+        onClose={() => setSelectedStockProduct(null)}
+        product={selectedStockProduct}
+        onEdit={(product) => {
+          setSelectedProduct(product);
+          setIsModalOpen(true);
+        }}
+      />
+
       <ProductModal 
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        onSuccess={() => fetchProducts()}
+        onSuccess={() => {
+          fetchProducts();
+          if (selectedStockProduct) {
+            const updated = products.find(p => p.id === selectedStockProduct.id);
+            if (updated) setSelectedStockProduct(updated);
+          }
+        }}
         productToEdit={selectedProduct}
       />
     </div>
