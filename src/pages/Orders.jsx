@@ -62,12 +62,22 @@ const OrderModal = ({ isOpen, onClose, order, onUpdate }) => {
           </div>
 
           <div className="p-6 space-y-8 max-h-[70vh] overflow-y-auto">
-            <div className="grid grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-4">
                 <label className="block text-[10px] font-black text-gray-500 uppercase tracking-[0.2em]">Customer Information</label>
                 <div className="bg-dark-900/50 p-4 rounded-xl border border-white/5">
                   <p className="text-white font-bold text-lg">{order.customer_name}</p>
                   <p className="text-gray-400 text-sm mt-1">{order.customer_email}</p>
+                  {(order.shipping_address || order.address || (order.items && order.items[0] && order.items[0]._fallback_address)) ? (
+                    <div className="mt-3 pt-3 border-t border-white/5">
+                      <label className="block text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-1">Shipping Address</label>
+                      <p className="text-gray-300 text-sm">{order.shipping_address || order.address || order.items[0]._fallback_address}</p>
+                    </div>
+                  ) : (
+                    <div className="mt-3 pt-3 border-t border-white/5">
+                      <p className="text-gray-500 italic text-xs">No address provided.</p>
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="space-y-4">
@@ -88,6 +98,35 @@ const OrderModal = ({ isOpen, onClose, order, onUpdate }) => {
                     </button>
                   ))}
                 </div>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <label className="block text-[10px] font-black text-gray-500 uppercase tracking-[0.2em]">Items Ordered</label>
+              <div className="space-y-3">
+                {(order.items || []).map((item, idx) => (
+                  <div key={idx} className="bg-dark-900/50 border border-white/5 p-4 rounded-xl flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 bg-dark-800 rounded-lg overflow-hidden border border-white/10 flex items-center justify-center">
+                        {item.image ? (
+                          <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="text-gray-500 text-xs">Img</div>
+                        )}
+                      </div>
+                      <div>
+                        <p className="font-bold text-white text-sm">{item.name || 'Product'}</p>
+                        <p className="text-xs text-gray-400 mt-0.5">Size: {item.size || 'M'} | Qty: {item.quantity || 1}</p>
+                      </div>
+                    </div>
+                    <div className="text-white font-bold text-sm">
+                      ₹{Number((item.price || 0) * (item.quantity || 1)).toFixed(2)}
+                    </div>
+                  </div>
+                ))}
+                {(!order.items || order.items.length === 0) && (
+                  <p className="text-gray-500 italic text-sm p-4 bg-dark-900/50 rounded-xl border border-white/5 text-center">No items data available.</p>
+                )}
               </div>
             </div>
 

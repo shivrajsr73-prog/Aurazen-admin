@@ -10,7 +10,8 @@ const CouponModal = ({ isOpen, onClose, onSuccess }) => {
     discount_type: 'Percentage',
     discount_value: '',
     expiry_date: '',
-    usage_limit: ''
+    usage_limit: '',
+    min_order_amount: ''
   });
 
   const handleSubmit = async (e) => {
@@ -20,7 +21,8 @@ const CouponModal = ({ isOpen, onClose, onSuccess }) => {
       const { error } = await supabase.from('coupons').insert([{
         ...formData,
         discount_value: parseFloat(formData.discount_value),
-        usage_limit: formData.usage_limit ? parseInt(formData.usage_limit) : null
+        usage_limit: formData.usage_limit ? parseInt(formData.usage_limit) : null,
+        min_order_amount: formData.min_order_amount ? parseFloat(formData.min_order_amount) : null
       }]);
       if (error) throw error;
       onSuccess();
@@ -76,6 +78,10 @@ const CouponModal = ({ isOpen, onClose, onSuccess }) => {
                 <label className="block text-[10px] font-black text-gray-500 uppercase tracking-widest mb-2">Limit</label>
                 <input type="number" value={formData.usage_limit} onChange={e => setFormData({...formData, usage_limit: e.target.value})} className="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-brand-cyan outline-none" placeholder="Unlimited" />
               </div>
+            </div>
+            <div>
+              <label className="block text-[10px] font-black text-gray-500 uppercase tracking-widest mb-2">Min. Order Amount</label>
+              <input type="number" value={formData.min_order_amount} onChange={e => setFormData({...formData, min_order_amount: e.target.value})} className="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-brand-cyan outline-none" placeholder="e.g. 499" />
             </div>
             <button type="submit" disabled={loading} className="w-full py-4 bg-brand-cyan text-black font-black uppercase tracking-[0.2em] rounded-xl shadow-lg hover:bg-[#00d0ff] transition-all disabled:opacity-50">
               {loading ? 'Generating...' : 'Activate Coupon'}
