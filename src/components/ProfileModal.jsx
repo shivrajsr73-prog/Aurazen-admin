@@ -60,7 +60,7 @@ const ProfileModal = ({ isOpen, onClose, currentUser, userRole, userDepartment, 
       />
       
       {/* Modal Card */}
-      <div className="relative w-full max-w-2xl bg-[#0e0e0e] border border-white/10 rounded-2xl shadow-[0_0_50px_rgba(176,38,255,0.15)] overflow-hidden transition-all duration-300 transform scale-100 flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-2xl bg-dark-800 border border-white/10 rounded-2xl shadow-[0_0_50px_rgba(var(--accent-purple-rgb),0.15)] overflow-hidden transition-all duration-300 transform scale-100 flex flex-col max-h-[90vh]">
         {/* Glow Effects */}
         <div className="absolute -top-20 -left-20 w-48 h-48 bg-brand-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute -bottom-20 -right-20 w-48 h-48 bg-brand-purple/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -113,7 +113,7 @@ const ProfileModal = ({ isOpen, onClose, currentUser, userRole, userDepartment, 
               <div className="flex flex-col sm:flex-row items-center gap-6 p-6 bg-white/5 border border-white/5 rounded-xl">
                 {/* Dynamic Avatar Preview */}
                 <div className="relative">
-                  <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-brand-cyan to-brand-purple flex items-center justify-center text-black font-black text-3xl shadow-[0_0_20px_rgba(0,243,255,0.2)]">
+                  <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-brand-cyan to-brand-purple flex items-center justify-center text-black font-black text-3xl shadow-[0_0_20px_rgba(var(--accent-cyan-rgb),0.2)]">
                     {getInitials(displayName)}
                   </div>
                   <span className="absolute bottom-1 right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-dark-900"></span>
@@ -146,7 +146,7 @@ const ProfileModal = ({ isOpen, onClose, currentUser, userRole, userDepartment, 
                       onChange={(e) => setDisplayName(e.target.value)}
                       placeholder="e.g. Preet Passi"
                       maxLength={24}
-                      className="w-full bg-[#121212] border border-white/10 rounded-lg pl-10 pr-4 py-3 text-white focus:outline-none focus:border-brand-purple transition-all font-semibold"
+                      className="w-full bg-dark-900 border border-white/10 rounded-lg pl-10 pr-4 py-3 text-white focus:outline-none focus:border-brand-purple transition-all font-semibold"
                       required
                     />
                     <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
@@ -207,7 +207,7 @@ const ProfileModal = ({ isOpen, onClose, currentUser, userRole, userDepartment, 
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-6 py-2.5 bg-brand-purple hover:bg-[#c04bff] text-white font-black uppercase tracking-widest text-xs rounded-lg transition-all shadow-[0_0_15px_rgba(176,38,255,0.2)] hover:shadow-[0_0_20px_rgba(176,38,255,0.4)] disabled:opacity-50 flex items-center gap-2"
+                  className="px-6 py-2.5 bg-brand-purple hover:bg-brand-purple/90 text-white font-black uppercase tracking-widest text-xs rounded-lg transition-all shadow-[0_0_15px_rgba(var(--accent-purple-rgb),0.2)] hover:shadow-[0_0_20px_rgba(var(--accent-purple-rgb),0.3)] disabled:opacity-50 flex items-center gap-2"
                 >
                   {isSaving ? 'Saving...' : 'Save Changes'}
                 </button>

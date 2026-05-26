@@ -54,36 +54,15 @@ export const AuthProvider = ({ children }) => {
         setUserRole(data.role);
         setUserDepartment(data.department || 'General');
       } else {
-        // Fallback: Check if we have role/department in metadata (new user signup fallback)
-        if (userMetadata && userMetadata.role) {
-          const fallbackRole = userMetadata.role;
-          const fallbackDept = userMetadata.department || 'General';
-          
-          setUserRole(fallbackRole);
-          setUserDepartment(fallbackDept);
-
-          // Attempt to auto-insert the user_role into the database
-          try {
-            await supabase.from('user_roles').insert([
-              {
-                user_id: userId,
-                role: fallbackRole,
-                department: fallbackDept,
-                email: userMetadata.email || null
-              }
-            ]);
-          } catch (insertErr) {
-            console.warn('Auto-insertion of user role from metadata failed:', insertErr);
-          }
-        } else {
-          setUserRole('owner'); 
-          setUserDepartment('General');
-        }
+        // Fail closed: No role in DB means no dashboard access.
+        setUserRole(null);
+        setUserDepartment(null);
       }
     } catch (err) {
       console.error('Error fetching role and department:', err);
-      setUserRole('owner'); // Fail-safe
-      setUserDepartment('General');
+      // Fail closed on error.
+      setUserRole(null);
+      setUserDepartment(null);
     } finally {
       setLoading(false);
     }
@@ -95,6 +74,24 @@ export const AuthProvider = ({ children }) => {
       password,
     });
     if (error) throw error;
+
+    // Strict validation: check role immediately to prevent customers from logging in on admin dashboard
+    const { data: roleData, error: roleError } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', data.user.id)
+      .maybeSingle();
+
+    if (roleError) {
+      await supabase.auth.signOut();
+      throw roleError;
+    }
+
+    if (!roleData || !roleData.role) {
+      await supabase.auth.signOut();
+      throw new Error('Access denied: You do not have admin permissions.');
+    }
+
     return data;
   };
 

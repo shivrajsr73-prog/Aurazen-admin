@@ -90,7 +90,7 @@ const OrderModal = ({ isOpen, onClose, order, onUpdate }) => {
                       onClick={() => handleStatusUpdate(s)}
                       className={`px-3 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${
                         order.status === s 
-                        ? 'bg-brand-cyan text-black shadow-[0_0_15px_rgba(0,243,255,0.3)]' 
+                        ? 'bg-brand-cyan text-black shadow-[0_0_15px_rgba(var(--accent-cyan-rgb),0.15)]' 
                         : 'bg-dark-900 text-gray-500 hover:text-white border border-white/5'
                       }`}
                     >

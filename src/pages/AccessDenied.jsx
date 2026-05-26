@@ -1,12 +1,21 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShieldAlert, ArrowLeft } from 'lucide-react';
+import { ShieldAlert, ArrowLeft, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const AccessDenied = () => {
   const navigate = useNavigate();
-  const { userRole, userDepartment } = useAuth();
+  const { currentUser, userRole, userDepartment, logout } = useAuth();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      navigate('/login');
+    } catch (error) {
+      console.error('Failed to log out:', error);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-dark-900 flex items-center justify-center p-4">
@@ -30,6 +39,10 @@ const AccessDenied = () => {
 
         <div className="bg-dark-900/60 border border-white/5 rounded-2xl p-4 w-full text-left space-y-2 text-xs">
           <div className="flex justify-between">
+            <span className="text-gray-500 uppercase font-black tracking-wider">Your Email:</span>
+            <span className="text-white font-medium">{currentUser?.email || 'N/A'}</span>
+          </div>
+          <div className="flex justify-between">
             <span className="text-gray-500 uppercase font-black tracking-wider">Your Role:</span>
             <span className="text-white font-bold uppercase tracking-widest">{userRole || 'N/A'}</span>
           </div>
@@ -39,13 +52,23 @@ const AccessDenied = () => {
           </div>
         </div>
 
-        <button 
-          onClick={() => navigate('/')}
-          className="w-full flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 text-white px-6 py-4 rounded-2xl font-black uppercase tracking-widest text-xs transition-all border border-white/10"
-        >
-          <ArrowLeft size={16} />
-          <span>Back to Authorized HQ</span>
-        </button>
+        <div className="w-full flex flex-col sm:flex-row gap-3">
+          <button 
+            onClick={() => navigate('/')}
+            className="flex-1 flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 text-white px-4 py-3.5 rounded-2xl font-black uppercase tracking-widest text-[10px] transition-all border border-white/10"
+          >
+            <ArrowLeft size={14} />
+            <span>HQ Dashboard</span>
+          </button>
+          
+          <button 
+            onClick={handleLogout}
+            className="flex-1 flex items-center justify-center gap-3 bg-red-500/10 hover:bg-red-500/20 text-red-400 px-4 py-3.5 rounded-2xl font-black uppercase tracking-widest text-[10px] transition-all border border-red-500/20"
+          >
+            <LogOut size={14} />
+            <span>Switch Account</span>
+          </button>
+        </div>
       </motion.div>
     </div>
   );

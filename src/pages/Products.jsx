@@ -70,7 +70,7 @@ const ProductActionMenu = ({ product, onEdit, onDelete, onDuplicate, onStatusCha
       <button 
         ref={buttonRef}
         onClick={(e) => { e.stopPropagation(); setIsOpen(!isOpen); }}
-        className={`p-2 rounded-lg transition-all ${isOpen ? 'bg-brand-cyan text-black shadow-[0_0_15px_rgba(0,243,255,0.4)]' : 'text-gray-400 hover:text-white hover:bg-dark-900'}`}
+        className={`p-2 rounded-lg transition-all ${isOpen ? 'bg-brand-cyan text-black shadow-[0_0_15px_rgba(var(--accent-cyan-rgb),0.3)]' : 'text-gray-400 hover:text-white hover:bg-dark-900'}`}
       >
         <MoreVertical size={18} />
       </button>
@@ -151,7 +151,7 @@ const StockDetailsModal = ({ isOpen, onClose, product, onEdit }) => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 30 }}
           transition={{ type: "spring", duration: 0.4 }}
-          className="w-full max-w-2xl bg-dark-800 border-2 border-brand-cyan/30 rounded-[2rem] shadow-[0_0_60px_rgba(0,243,255,0.2)] overflow-hidden flex flex-col relative"
+          className="w-full max-w-2xl bg-dark-800 border-2 border-brand-cyan/30 rounded-[2rem] shadow-[0_0_60px_rgba(var(--accent-cyan-rgb),0.15)] overflow-hidden flex flex-col relative"
         >
           {/* Cyberpunk tech line decorations */}
           <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-brand-cyan to-transparent"></div>
@@ -161,7 +161,7 @@ const StockDetailsModal = ({ isOpen, onClose, product, onEdit }) => {
           {/* Header */}
           <div className="p-6 border-b border-white/5 flex justify-between items-center bg-dark-900/40 relative">
             <div className="flex items-center gap-3">
-              <span className="w-1.5 h-6 bg-brand-cyan rounded-full shadow-[0_0_10px_#00F3FF]"></span>
+              <span className="w-1.5 h-6 bg-brand-cyan rounded-full shadow-[0_0_10px_var(--accent-cyan)]"></span>
               <div>
                 <h2 className="text-lg font-black text-white uppercase tracking-widest">Stock Inventory Matrix</h2>
                 <p className="text-[9px] text-gray-500 uppercase tracking-widest font-mono">SECTOR // INVENTORY_LEVELS</p>
@@ -273,7 +273,7 @@ const StockDetailsModal = ({ isOpen, onClose, product, onEdit }) => {
             </button>
             <button
               onClick={() => onEdit(product)}
-              className="flex-1 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-brand-cyan text-black hover:bg-[#00d0ff] hover:shadow-[0_0_20px_rgba(0,243,255,0.3)] transition-all active:scale-95 flex items-center justify-center gap-2"
+              className="flex-1 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-brand-cyan text-black hover:bg-brand-cyan/90 hover:shadow-[0_0_20px_rgba(var(--accent-cyan-rgb),0.2)] transition-all active:scale-95 flex items-center justify-center gap-2"
             >
               <Edit2 size={12} />
               <span>Modify Inventory</span>
@@ -449,7 +449,7 @@ const Products = () => {
         </div>
         <button 
           onClick={() => { setSelectedProduct(null); setIsModalOpen(true); }}
-          className="flex items-center gap-2 bg-brand-cyan text-black px-8 py-4 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-[#00d0ff] transition-all shadow-[0_0_25px_rgba(0,243,255,0.3)] active:scale-95"
+          className="flex items-center gap-2 bg-brand-cyan text-black px-8 py-4 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-brand-cyan/90 transition-all shadow-[0_0_25px_rgba(var(--accent-cyan-rgb),0.2)] active:scale-95"
         >
           <Plus size={18} />
           <span>Add Product</span>

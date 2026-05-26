@@ -194,7 +194,7 @@ const ProductModal = ({ isOpen, onClose, onSuccess, productToEdit = null }) => {
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
-          className="w-full max-w-4xl bg-dark-800 border border-brand-cyan/20 rounded-2xl shadow-[0_0_50px_rgba(0,243,255,0.1)] overflow-hidden max-h-[90vh] flex flex-col"
+          className="w-full max-w-4xl bg-dark-800 border border-brand-cyan/20 rounded-2xl shadow-[0_0_50px_rgba(var(--accent-cyan-rgb),0.1)] overflow-hidden max-h-[90vh] flex flex-col"
         >
           <div className="p-6 border-b border-white/5 flex justify-between items-center bg-dark-900/50">
             <h2 className="text-xl font-black text-white uppercase tracking-widest flex items-center gap-2">
@@ -326,7 +326,7 @@ const ProductModal = ({ isOpen, onClose, onSuccess, productToEdit = null }) => {
               <button type="button" onClick={onClose} className="flex-1 px-6 py-4 rounded-xl font-black uppercase tracking-widest text-sm bg-dark-900 text-white border border-white/10 hover:bg-white/5 transition-colors">
                 Cancel
               </button>
-              <button type="submit" disabled={loading || uploading || !isFormValid()} className="flex-[2] px-6 py-4 rounded-xl font-black uppercase tracking-widest text-sm bg-brand-cyan text-black hover:bg-[#00d0ff] transition-all shadow-[0_0_20px_rgba(0,243,255,0.2)] disabled:opacity-50 disabled:shadow-none flex items-center justify-center gap-2">
+              <button type="submit" disabled={loading || uploading || !isFormValid()} className="flex-[2] px-6 py-4 rounded-xl font-black uppercase tracking-widest text-sm bg-brand-cyan text-black hover:bg-brand-cyan/90 transition-all shadow-[0_0_20px_rgba(var(--accent-cyan-rgb),0.15)] disabled:opacity-50 disabled:shadow-none flex items-center justify-center gap-2">
                 {(loading || uploading) ? (
                   <><Loader2 className="animate-spin" size={18} /><span>{uploading ? 'Uploading...' : 'Saving...'}</span></>
                 ) : (

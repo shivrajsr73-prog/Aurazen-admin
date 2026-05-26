@@ -13,7 +13,7 @@ import { supabase } from '../supabase';
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-[#0a0a0a]/90 backdrop-blur-md border border-brand-cyan/30 p-4 rounded-2xl shadow-[0_0_25px_rgba(0,243,255,0.2)] transition-all duration-300 transform scale-100 flex flex-col min-w-[140px] animate-in fade-in zoom-in-95 duration-200">
+      <div className="bg-dark-900/90 backdrop-blur-md border border-brand-cyan/30 p-4 rounded-2xl shadow-[0_0_25px_rgba(var(--accent-cyan-rgb),0.15)] transition-all duration-300 transform scale-100 flex flex-col min-w-[140px] animate-in fade-in zoom-in-95 duration-200">
         <p className="text-[9px] text-gray-500 font-mono font-black uppercase tracking-widest mb-1.5">Ledger Scanner</p>
         <p className="text-sm font-black text-white uppercase tracking-wider">{label}</p>
         <p className="text-xs font-black text-brand-cyan mt-1.5 font-mono">
@@ -115,7 +115,7 @@ const Dashboard = () => {
         </div>
         <button 
           onClick={exportReport}
-          className="flex items-center gap-2 bg-brand-cyan text-black px-6 py-3 rounded-xl font-black uppercase tracking-widest text-xs hover:bg-[#00d0ff] transition-all shadow-[0_0_20px_rgba(0,243,255,0.2)] active:scale-95"
+          className="flex items-center gap-2 bg-brand-cyan text-black px-6 py-3 rounded-xl font-black uppercase tracking-widest text-xs hover:bg-brand-cyan/90 transition-all shadow-[0_0_20px_rgba(var(--accent-cyan-rgb),0.15)] active:scale-95"
         >
           <Download size={18} />
           <span>Download Report</span>
@@ -183,13 +183,13 @@ const Dashboard = () => {
               >
                 <defs>
                   <linearGradient id="colorRev" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#00f3ff" stopOpacity={0.3}/>
-                    <stop offset="95%" stopColor="#00f3ff" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="var(--accent-cyan)" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="var(--accent-cyan)" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#ffffff05" vertical={false} />
-                <XAxis dataKey="name" stroke="#666" fontSize={10} axisLine={false} tickLine={false} />
-                <YAxis stroke="#666" fontSize={10} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(var(--white-rgb), 0.05)" vertical={false} />
+                <XAxis dataKey="name" stroke="#9E8F7C" fontSize={10} axisLine={false} tickLine={false} />
+                <YAxis stroke="#9E8F7C" fontSize={10} axisLine={false} tickLine={false} />
                 <Tooltip 
                   content={<CustomTooltip />}
                   shared={false}
@@ -198,15 +198,15 @@ const Dashboard = () => {
                 <Area 
                   type="monotone" 
                   dataKey="revenue" 
-                  stroke="#00f3ff" 
+                  stroke="var(--accent-cyan)" 
                   strokeWidth={4} 
                   fillOpacity={1} 
                   fill="url(#colorRev)" 
                   activeDot={{ 
                     r: 6, 
-                    stroke: '#00f3ff', 
+                    stroke: 'var(--accent-cyan)', 
                     strokeWidth: 3, 
-                    fill: '#0a0a0a', 
+                    fill: 'var(--bg-primary)', 
                     className: 'chart-active-dot' 
                   }}
                 />

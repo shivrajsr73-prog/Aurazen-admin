@@ -34,7 +34,33 @@ const Setup = () => {
 
       if (signInData?.user && !signInError) {
         console.log("User already exists, logged in.");
-        setStatus('Account already exists. Redirecting to dashboard...');
+        
+        // Check if they have a role in the database
+        const { data: roleData, error: roleError } = await supabase
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', signInData.user.id)
+          .maybeSingle();
+
+        if (roleError) {
+          console.error("Supabase DB Fetch Error:", roleError);
+        }
+
+        if (!roleData || !roleData.role) {
+          console.log("User exists in Auth but has no role in DB. Assigning owner role...");
+          setStatus('Assigning owner role to existing user...');
+          const { error: insertError } = await supabase.from('user_roles').insert([
+            { user_id: signInData.user.id, role: 'owner' },
+          ]);
+
+          if (insertError) {
+            console.error("Supabase DB Insert Error:", insertError);
+            throw new Error(`Role assignment failed: ${insertError.message}`);
+          }
+          console.log("Role assignment successful for existing user.");
+        }
+
+        setStatus('Account verified. Redirecting to dashboard...');
         setTimeout(() => {
           navigate('/');
         }, 1000);
@@ -165,7 +191,7 @@ const Setup = () => {
             <button 
               type="submit"
               disabled={loading}
-              className="w-full bg-brand-purple text-white font-black uppercase tracking-widest py-4 rounded-lg hover:bg-[#c04bff] transition-colors shadow-[0_0_15px_rgba(176,38,255,0.2)] hover:shadow-[0_0_20px_rgba(176,38,255,0.4)] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-brand-purple text-white font-black uppercase tracking-widest py-4 rounded-lg hover:bg-brand-purple/90 transition-colors shadow-[0_0_15px_rgba(var(--accent-purple-rgb),0.2)] hover:shadow-[0_0_20px_rgba(var(--accent-purple-rgb),0.3)] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? 'Processing...' : 'Create Owner Account'}
             </button>

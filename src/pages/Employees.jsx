@@ -160,7 +160,7 @@ const Employees = () => {
         </div>
         <button 
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 bg-brand-cyan text-black px-6 py-3 rounded-xl font-black uppercase tracking-widest text-sm hover:bg-[#00d0ff] transition-all shadow-[0_0_20px_rgba(0,243,255,0.2)]"
+          className="flex items-center gap-2 bg-brand-cyan text-black px-6 py-3 rounded-xl font-black uppercase tracking-widest text-sm hover:bg-brand-cyan/90 transition-all shadow-[0_0_20px_rgba(var(--accent-cyan-rgb),0.15)]"
         >
           <UserPlus size={18} />
           <span>Add Employee</span>
@@ -247,7 +247,7 @@ const Employees = () => {
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="w-full max-w-md bg-dark-800 border border-brand-cyan/30 rounded-2xl shadow-[0_0_40px_rgba(0,243,255,0.15)] overflow-hidden"
+            className="w-full max-w-md bg-dark-800 border border-brand-cyan/30 rounded-2xl shadow-[0_0_40px_rgba(var(--accent-cyan-rgb),0.15)] overflow-hidden"
           >
             <div className="flex justify-between items-center p-6 border-b border-white/10">
               <h2 className="text-xl font-black text-white uppercase tracking-widest">Add New Employee</h2>
@@ -341,7 +341,7 @@ const Employees = () => {
               <button 
                 type="submit"
                 disabled={adding}
-                className="w-full mt-4 bg-brand-cyan text-black font-black uppercase tracking-widest py-3 rounded-lg hover:bg-[#00d0ff] transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(0,243,255,0.2)]"
+                className="w-full mt-4 bg-brand-cyan text-black font-black uppercase tracking-widest py-3 rounded-lg hover:bg-brand-cyan/90 transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(var(--accent-cyan-rgb),0.15)]"
               >
                 {adding ? <Loader2 className="animate-spin" size={20} /> : <UserPlus size={20} />}
                 {adding ? 'Adding...' : 'Create Account'}
@@ -375,7 +375,7 @@ const Employees = () => {
             
             <div className="p-6 space-y-6">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-full bg-dark-900 border border-white/10 flex items-center justify-center font-black text-2xl text-brand-cyan shadow-[0_0_15px_rgba(0,243,255,0.2)]">
+                <div className="w-16 h-16 rounded-full bg-dark-900 border border-white/10 flex items-center justify-center font-black text-2xl text-brand-cyan shadow-[0_0_15px_rgba(var(--accent-cyan-rgb),0.15)]">
                   {selectedEmployee.role.charAt(0).toUpperCase()}
                 </div>
                 <div>

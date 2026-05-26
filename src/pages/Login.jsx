@@ -83,7 +83,7 @@ const Login = () => {
           </div>
           <button 
             type="submit"
-            className="w-full bg-brand-cyan text-black font-black uppercase tracking-widest py-4 rounded-lg hover:bg-[#00d0ff] transition-colors shadow-[0_0_15px_rgba(0,243,255,0.2)] hover:shadow-[0_0_20px_rgba(0,243,255,0.4)]"
+            className="w-full bg-brand-cyan text-black font-black uppercase tracking-widest py-4 rounded-lg hover:bg-brand-cyan/90 transition-colors shadow-[0_0_15px_rgba(var(--accent-cyan-rgb),0.15)] hover:shadow-[0_0_20px_rgba(var(--accent-cyan-rgb),0.25)]"
           >
             Login to Dashboard
           </button>

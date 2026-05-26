@@ -173,7 +173,7 @@ const Header = () => {
             {showNotifications && (
               <>
                 <div className="fixed inset-0 z-30" onClick={() => setShowNotifications(false)} />
-                <div className="absolute right-0 mt-4 w-[360px] bg-[#0e0e0e] border border-white/10 rounded-2xl shadow-2xl py-3 z-40 overflow-hidden flex flex-col max-h-[480px]">
+                <div className="absolute right-0 mt-4 w-[360px] bg-dark-800 border border-white/10 rounded-2xl shadow-2xl py-3 z-40 overflow-hidden flex flex-col max-h-[480px]">
                   {/* Notification Header */}
                   <div className="px-4 pb-3 border-b border-white/5 flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -200,11 +200,11 @@ const Header = () => {
                     {notifications.length > 0 ? (
                       notifications.map((notif) => (
                         <div 
-                          key={notif.id}
-                          onClick={() => markAsRead(notif.id)}
-                          className={`p-3.5 flex items-start gap-3 transition-colors cursor-pointer hover:bg-white/[0.03] ${
-                            !notif.read ? 'bg-brand-purple/[0.02]' : ''
-                          }`}
+                           key={notif.id}
+                           onClick={() => markAsRead(notif.id)}
+                           className={`p-3.5 flex items-start gap-3 transition-colors cursor-pointer hover:bg-white/[0.03] ${
+                             !notif.read ? 'bg-brand-purple/[0.02]' : ''
+                           }`}
                         >
                           {getNotificationIcon(notif.type)}
                           <div className="flex-1 space-y-1 min-w-0">
@@ -260,7 +260,7 @@ const Header = () => {
             {showDropdown && (
               <>
                 <div className="fixed inset-0 z-30" onClick={() => setShowDropdown(false)} />
-                <div className="absolute right-0 mt-4 w-60 bg-[#0e0e0e] border border-white/10 rounded-2xl shadow-2xl overflow-hidden py-2 z-40">
+                <div className="absolute right-0 mt-4 w-60 bg-dark-800 border border-white/10 rounded-2xl shadow-2xl overflow-hidden py-2 z-40">
                   {/* Account Header */}
                   <div className="px-4 py-3 border-b border-white/5 mb-1.5 bg-dark-900/40">
                     <p className="text-[9px] text-gray-500 font-black uppercase tracking-widest mb-1.5">Administrative Profile</p>

@@ -83,7 +83,7 @@ const CouponModal = ({ isOpen, onClose, onSuccess }) => {
               <label className="block text-[10px] font-black text-gray-500 uppercase tracking-widest mb-2">Min. Order Amount</label>
               <input type="number" value={formData.min_order_amount} onChange={e => setFormData({...formData, min_order_amount: e.target.value})} className="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-brand-cyan outline-none" placeholder="e.g. 499" />
             </div>
-            <button type="submit" disabled={loading} className="w-full py-4 bg-brand-cyan text-black font-black uppercase tracking-[0.2em] rounded-xl shadow-lg hover:bg-[#00d0ff] transition-all disabled:opacity-50">
+            <button type="submit" disabled={loading} className="w-full py-4 bg-brand-cyan text-black font-black uppercase tracking-[0.2em] rounded-xl shadow-lg hover:bg-brand-cyan/90 transition-all disabled:opacity-50">
               {loading ? 'Generating...' : 'Activate Coupon'}
             </button>
           </form>
@@ -139,7 +139,7 @@ const Coupons = () => {
         </div>
         <button 
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 bg-brand-cyan text-black px-6 py-3 rounded-xl font-black uppercase tracking-wider text-sm hover:bg-[#00d0ff] transition-all shadow-[0_0_20px_rgba(0,243,255,0.2)] active:scale-95"
+          className="flex items-center gap-2 bg-brand-cyan text-black px-6 py-3 rounded-xl font-black uppercase tracking-wider text-sm hover:bg-brand-cyan/90 transition-all shadow-[0_0_20px_rgba(var(--accent-cyan-rgb),0.15)] active:scale-95"
         >
           <Plus size={18} />
           <span>Create Coupon</span>
